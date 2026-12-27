@@ -1,0 +1,1364 @@
+{% extends "base.html" %}
+
+{% block title %}Career Guidance | ExamPrep AI{% endblock %}
+
+{% block content %}
+
+<div class="career-page">
+
+    <div class="career-container">
+
+        <!-- =====================================================
+             HERO
+             ====================================================== -->
+
+        <section class="career-hero">
+
+            <div class="career-hero-content">
+
+                <div class="career-badge">
+                    🚀 AI-POWERED CAREER GUIDANCE
+                </div>
+
+                <h1>
+                    Build Your <span>Career Roadmap</span>
+                </h1>
+
+                <p>
+                    Enter your dream career, choose how many days you want
+                    to learn, and let ExamPrep AI create a detailed,
+                    personalized day-by-day roadmap specifically for you.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CAREER INPUT
+             ====================================================== -->
+
+        <section
+            class="career-search-card"
+            id="career-input-section"
+        >
+
+            <div class="search-title">
+
+                <div class="search-icon">
+                    🎯
+                </div>
+
+                <h2>
+                    What career do you want to pursue?
+                </h2>
+
+            </div>
+
+            <p class="search-description">
+
+                Enter the specific career or role you want to pursue.
+                Then choose how many days you have available.
+                ExamPrep AI will build a detailed roadmap covering
+                the skills, subjects, tools, projects, practice,
+                internship preparation and interview preparation
+                required for that career.
+
+            </p>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('career_guidance') }}"
+                class="career-form"
+            >
+
+                <!-- =================================================
+                     CAREER INPUT
+                     ================================================== -->
+
+                <div
+                    class="career-input-wrapper"
+                    style="
+                        width: 100%;
+                        max-width: 100%;
+                        margin-left: 0;
+                        margin-right: 0;
+                    "
+                >
+
+                    <label
+                        for="career"
+                        style="
+                            display: block;
+                            width: 100%;
+                            text-align: left;
+                            font-weight: 600;
+                            margin-bottom: 8px;
+                        "
+                    >
+                        🎯 Enter a Career
+                    </label>
+
+                    <input
+                        type="text"
+                        id="career"
+                        name="career"
+                        class="career-input"
+                        placeholder="Example: AI/ML Engineer"
+                        value="{{ career or '' }}"
+                        maxlength="150"
+                        required
+                        autocomplete="off"
+                        style="
+                            width: 100%;
+                            box-sizing: border-box;
+                        "
+                    >
+
+                </div>
+
+
+                <!-- =================================================
+                     ROADMAP DAYS
+                     ================================================== -->
+
+                <div
+                    class="career-days-wrapper"
+                    style="
+                        width: 100%;
+                        max-width: 100%;
+                        margin-top: 22px;
+                        margin-bottom: 22px;
+                        margin-left: 0;
+                        margin-right: 0;
+                    "
+                >
+
+                    <label
+                        for="roadmap_days"
+                        style="
+                            display: block;
+                            width: 100%;
+                            text-align: left;
+                            font-weight: 600;
+                            margin-bottom: 8px;
+                        "
+                    >
+
+                        📅 Roadmap Duration
+
+                    </label>
+
+
+                    <input
+                        type="number"
+                        id="roadmap_days"
+                        name="roadmap_days"
+                        class="career-input"
+                        min="1"
+                        max="365"
+                        value="{{ roadmap_days or 30 }}"
+                        placeholder="Example: 30"
+                        required
+                        style="
+                            width: 100%;
+                            box-sizing: border-box;
+                        "
+                    >
+
+
+                    <small
+                        style="
+                            display: block;
+                            width: 100%;
+                            text-align: left;
+                            margin-top: 8px;
+                            opacity: 0.75;
+                        "
+                    >
+
+                        Choose between
+                        <strong>1 and 365 days</strong>.
+                        The AI will create a detailed roadmap for
+                        every single day from Day 1 to your selected
+                        final day.
+
+                    </small>
+
+                </div>
+
+
+                <!-- =================================================
+                     SUBMIT
+                     ================================================== -->
+
+                <button
+                    type="submit"
+                    class="career-button"
+                >
+
+                    ✨ Generate My Detailed Roadmap
+
+                </button>
+
+            </form>
+
+
+            <!-- =================================================
+                 POPULAR CAREERS
+                 ================================================== -->
+
+            <div class="suggestions">
+
+                <div class="suggestions-label">
+
+                    Popular career choices:
+
+                </div>
+
+
+                <div class="suggestion-list">
+
+                    <button
+                        type="button"
+                        class="suggestion"
+                        onclick="selectCareer('Software Engineer')"
+                    >
+                        Software Engineer
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion"
+                        onclick="selectCareer('Data Scientist')"
+                    >
+                        Data Scientist
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion"
+                        onclick="selectCareer('AI/ML Engineer')"
+                    >
+                        AI/ML Engineer
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion"
+                        onclick="selectCareer('Cybersecurity Analyst')"
+                    >
+                        Cybersecurity Analyst
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion"
+                        onclick="selectCareer('Cloud Engineer')"
+                    >
+                        Cloud Engineer
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion"
+                        onclick="selectCareer('UI/UX Designer')"
+                    >
+                        UI/UX Designer
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        {% if career_data %}
+
+
+        <!-- =====================================================
+             RESULT HEADER
+             ====================================================== -->
+
+        <section class="result-header">
+
+            <div class="result-header-top">
+
+                <div class="result-icon">
+                    🚀
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        {{ career_data.get('career_title', career) }}
+                    </h2>
+
+
+                    <small>
+                        Your personalized AI career roadmap
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROADMAP DURATION -->
+
+            <div
+                style="
+                    margin-top: 20px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 10px 18px;
+                    border-radius: 25px;
+                    font-weight: 600;
+                "
+            >
+
+                📅
+
+                {{ career_data.get(
+                    'roadmap_days',
+                    roadmap_days
+                ) }}
+
+                Day Roadmap
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             OVERVIEW
+             ====================================================== -->
+
+        <section class="guidance-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-icon">
+                    💡
+                </div>
+
+                <h3>
+                    Career Overview
+                </h3>
+
+            </div>
+
+
+            <p class="overview-text">
+
+                {{ career_data.get(
+                    'overview',
+                    'Career information is not available.'
+                ) }}
+
+            </p>
+
+        </section>
+
+
+        <!-- =====================================================
+             WHY + SUBJECTS
+             ====================================================== -->
+
+        <div class="guidance-grid">
+
+            <section class="mini-section">
+
+                <h3>
+                    ⭐ Why Choose This Career?
+                </h3>
+
+
+                <ul>
+
+                    {% for item in career_data.get(
+                        'why_choose',
+                        []
+                    ) %}
+
+                    <li>
+                        {{ item }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </section>
+
+
+            <section class="mini-section">
+
+                <h3>
+                    📚 Important Subjects
+                </h3>
+
+
+                <ul>
+
+                    {% for item in career_data.get(
+                        'subjects',
+                        []
+                    ) %}
+
+                    <li>
+                        {{ item }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </section>
+
+        </div>
+
+
+        <!-- =====================================================
+             SKILLS + TOOLS
+             ====================================================== -->
+
+        <div class="guidance-grid">
+
+            <section class="mini-section">
+
+                <h3>
+                    🧠 Skills You Need
+                </h3>
+
+
+                <ul>
+
+                    {% for item in career_data.get(
+                        'skills',
+                        []
+                    ) %}
+
+                    <li>
+                        {{ item }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </section>
+
+
+            <section class="mini-section">
+
+                <h3>
+                    🛠️ Tools & Technologies
+                </h3>
+
+
+                <ul>
+
+                    {% for item in career_data.get(
+                        'tools',
+                        []
+                    ) %}
+
+                    <li>
+                        {{ item }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </section>
+
+        </div>
+
+
+        <!-- =====================================================
+             DETAILED DAY-BY-DAY ROADMAP
+             ====================================================== -->
+
+        <section class="guidance-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-icon">
+                    🗺️
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Detailed Day-by-Day Career Roadmap
+                    </h3>
+
+                    <p
+                        style="
+                            margin: 5px 0 0;
+                            opacity: 0.7;
+                        "
+                    >
+
+                        A structured learning journey specifically
+                        designed for
+                        <strong>
+                            {{ career_data.get(
+                                'career_title',
+                                career
+                            ) }}
+                        </strong>
+                        within your selected timeline.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROADMAP SUMMARY -->
+
+            <div
+                style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 12px;
+                    margin-bottom: 25px;
+                "
+            >
+
+                <div
+                    style="
+                        padding: 12px 18px;
+                        border-radius: 12px;
+                        font-weight: 600;
+                    "
+                >
+
+                    📅
+
+                    {{ career_data.get(
+                        'roadmap_days',
+                        roadmap_days
+                    ) }}
+
+                    Days
+
+                </div>
+
+
+                <div
+                    style="
+                        padding: 12px 18px;
+                        border-radius: 12px;
+                        font-weight: 600;
+                    "
+                >
+
+                    🎯
+
+                    Career Specific
+
+                </div>
+
+
+                <div
+                    style="
+                        padding: 12px 18px;
+                        border-radius: 12px;
+                        font-weight: 600;
+                    "
+                >
+
+                    📚
+
+                    Detailed Learning
+
+                </div>
+
+
+                <div
+                    style="
+                        padding: 12px 18px;
+                        border-radius: 12px;
+                        font-weight: 600;
+                    "
+                >
+
+                    🤖
+
+                    AI Generated
+
+                </div>
+
+            </div>
+
+
+            <!-- DAY CARDS -->
+
+            <div class="roadmap">
+
+                {% for day in career_data.get(
+                    'roadmap',
+                    []
+                ) %}
+
+                <div
+                    class="roadmap-item"
+                    style="
+                        align-items: flex-start;
+                    "
+                >
+
+                    <!-- DAY NUMBER -->
+
+                    <div class="roadmap-number">
+
+                        {{ day.get(
+                            'day',
+                            loop.index
+                        ) }}
+
+                    </div>
+
+
+                    <!-- DAY CONTENT -->
+
+                    <div
+                        class="roadmap-content"
+                        style="
+                            width: 100%;
+                        "
+                    >
+
+                        <!-- DAY TITLE -->
+
+                        <div class="roadmap-top">
+
+                            <h4 class="roadmap-stage">
+
+                                Day
+                                {{ day.get(
+                                    'day',
+                                    loop.index
+                                ) }}
+
+                                -
+                                {{ day.get(
+                                    'title',
+                                    'Learning Day'
+                                ) }}
+
+                            </h4>
+
+
+                            <!-- STUDY HOURS -->
+
+                            <span class="roadmap-duration">
+
+                                ⏱
+
+                                {{ day.get(
+                                    'study_hours',
+                                    2
+                                ) }}
+
+                                hours
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- TOPICS -->
+
+                        <div
+                            style="
+                                margin-top: 14px;
+                            "
+                        >
+
+                            <strong>
+                                📚 Topics to Learn
+                            </strong>
+
+
+                            <div
+                                class="roadmap-topics"
+                                style="
+                                    margin-top: 8px;
+                                "
+                            >
+
+                                {% for topic in day.get(
+                                    'topics',
+                                    []
+                                ) %}
+
+                                <span class="topic-tag">
+
+                                    {{ topic }}
+
+                                </span>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- TASKS -->
+
+                        <div
+                            style="
+                                margin-top: 18px;
+                            "
+                        >
+
+                            <strong>
+                                ✅ Tasks & Practice
+                            </strong>
+
+
+                            <ul
+                                style="
+                                    margin-top: 8px;
+                                    padding-left: 20px;
+                                "
+                            >
+
+                                {% for task in day.get(
+                                    'tasks',
+                                    []
+                                ) %}
+
+                                <li
+                                    style="
+                                        margin-bottom: 7px;
+                                    "
+                                >
+
+                                    {{ task }}
+
+                                </li>
+
+                                {% endfor %}
+
+                            </ul>
+
+                        </div>
+
+
+                        <!-- EXPECTED OUTCOME -->
+
+                        <div
+                            style="
+                                margin-top: 18px;
+                                padding: 14px 16px;
+                                border-radius: 12px;
+                            "
+                        >
+
+                            <strong>
+                                🎯 Expected Outcome
+                            </strong>
+
+
+                            <p
+                                style="
+                                    margin: 6px 0 0;
+                                "
+                            >
+
+                                {{ day.get(
+                                    'expected_outcome',
+                                    'Complete the planned learning activities.'
+                                ) }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PROJECTS
+             ====================================================== -->
+
+        <section class="guidance-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Recommended Projects
+                </h3>
+
+            </div>
+
+
+            <div class="project-grid">
+
+                {% for project in career_data.get(
+                    'projects',
+                    []
+                ) %}
+
+                <div class="project-card">
+
+                    <span class="project-number">
+
+                        {{ loop.index }}
+
+                    </span>
+
+
+                    <p>
+
+                        {{ project }}
+
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             INTERNSHIP + JOB ROLES
+             ====================================================== -->
+
+        <div class="guidance-grid">
+
+            <section class="mini-section">
+
+                <h3>
+                    💼 Internship Preparation
+                </h3>
+
+
+                <ul>
+
+                    {% for item in career_data.get(
+                        'internship_preparation',
+                        []
+                    ) %}
+
+                    <li>
+                        {{ item }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </section>
+
+
+            <section class="mini-section">
+
+                <h3>
+                    👨‍💻 Possible Job Roles
+                </h3>
+
+
+                <ul>
+
+                    {% for item in career_data.get(
+                        'job_roles',
+                        []
+                    ) %}
+
+                    <li>
+                        {{ item }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </section>
+
+        </div>
+
+
+        <!-- =====================================================
+             HIGHER EDUCATION + CERTIFICATIONS
+             ====================================================== -->
+
+        <div class="guidance-grid">
+
+            <section class="mini-section">
+
+                <h3>
+                    🎓 Higher Education Options
+                </h3>
+
+
+                <ul>
+
+                    {% for item in career_data.get(
+                        'higher_education',
+                        []
+                    ) %}
+
+                    <li>
+                        {{ item }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </section>
+
+
+            <section class="mini-section">
+
+                <h3>
+                    🏆 Useful Certifications
+                </h3>
+
+
+                <ul>
+
+                    {% for item in career_data.get(
+                        'certifications',
+                        []
+                    ) %}
+
+                    <li>
+                        {{ item }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </section>
+
+        </div>
+
+
+        <!-- =====================================================
+             TIMELINE
+             ====================================================== -->
+
+        <section class="guidance-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-icon">
+                    ⏳
+                </div>
+
+                <h3>
+                    Learning Timeline
+                </h3>
+
+            </div>
+
+
+            <div class="timeline-box">
+
+                <div class="timeline-icon">
+                    📅
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Your Personalized Learning Journey
+                    </strong>
+
+
+                    <p>
+
+                        This roadmap is specifically designed for
+                        <strong>
+                            {{ career_data.get(
+                                'career_title',
+                                career
+                            ) }}
+                        </strong>
+                        and is structured to fit your selected
+                        <strong>
+                            {{ career_data.get(
+                                'roadmap_days',
+                                roadmap_days
+                            ) }}-day
+                        </strong>
+                        learning period.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             COMMON MISTAKES
+             ====================================================== -->
+
+        <section class="guidance-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-icon">
+                    ⚠️
+                </div>
+
+                <h3>
+                    Common Mistakes to Avoid
+                </h3>
+
+            </div>
+
+
+            <div
+                class="mini-section"
+                style="
+                    box-shadow:none;
+                    padding:0;
+                    border:none;
+                "
+            >
+
+                <ul>
+
+                    {% for item in career_data.get(
+                        'mistakes',
+                        []
+                    ) %}
+
+                    <li>
+                        {{ item }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PERSONALIZED ADVICE
+             ====================================================== -->
+
+        <section class="guidance-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-icon">
+                    🧭
+                </div>
+
+                <h3>
+                    Personalized Advice For You
+                </h3>
+
+            </div>
+
+
+            <div class="advice-box">
+
+                <ul>
+
+                    {% for item in career_data.get(
+                        'personalized_advice',
+                        []
+                    ) %}
+
+                    <li>
+
+                        <span class="advice-check">
+                            ✓
+                        </span>
+
+
+                        <span>
+                            {{ item }}
+                        </span>
+
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             EXPLORE ANOTHER CAREER
+             ====================================================== -->
+
+        <section class="another-career">
+
+            <h3>
+                Want to explore another career?
+            </h3>
+
+
+            <p>
+                Choose another career and create a completely
+                new personalized roadmap.
+            </p>
+
+
+            <button
+                type="button"
+                onclick="scrollToCareerInput()"
+            >
+
+                🔄 Explore Another Career
+
+            </button>
+
+        </section>
+
+
+        {% else %}
+
+
+        <!-- =====================================================
+             EMPTY STATE
+             ====================================================== -->
+
+        <section class="guidance-section">
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🧭
+                </div>
+
+
+                <h3>
+                    Your Career Roadmap Starts Here
+                </h3>
+
+
+                <p>
+
+                    Enter a specific career above, choose a learning
+                    duration from 1 to 365 days, and ExamPrep AI will
+                    create a detailed day-by-day roadmap specifically
+                    for that career.
+
+                </p>
+
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:center;
+                        flex-wrap:wrap;
+                        gap:10px;
+                        margin-top:20px;
+                    "
+                >
+
+                    <span class="topic-tag">
+                        🎯 Career Skills
+                    </span>
+
+                    <span class="topic-tag">
+                        📚 Subjects
+                    </span>
+
+                    <span class="topic-tag">
+                        💻 Projects
+                    </span>
+
+                    <span class="topic-tag">
+                        🧪 Practice
+                    </span>
+
+                    <span class="topic-tag">
+                        💼 Internship
+                    </span>
+
+                    <span class="topic-tag">
+                        👨‍💻 Jobs
+                    </span>
+
+                    <span class="topic-tag">
+                        🎓 Higher Studies
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================== -->
+
+<script>
+
+    function selectCareer(careerName) {
+
+        const input = document.querySelector(
+            'input[name="career"]'
+        );
+
+        if (input) {
+
+            input.value = careerName;
+
+            input.focus();
+
+            input.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+    }
+
+
+    function scrollToCareerInput() {
+
+        const section = document.getElementById(
+            "career-input-section"
+        );
+
+        const input = document.querySelector(
+            'input[name="career"]'
+        );
+
+
+        if (section) {
+
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+
+        setTimeout(function () {
+
+            if (input) {
+
+                input.focus();
+
+            }
+
+        }, 500);
+
+    }
+
+
+    /*
+     * Validate roadmap duration before submitting.
+     * Allowed range: 1 to 365 days.
+     */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const form = document.querySelector(
+                ".career-form"
+            );
+
+            const daysInput = document.getElementById(
+                "roadmap_days"
+            );
+
+
+            if (!form || !daysInput) {
+                return;
+            }
+
+
+            form.addEventListener(
+                "submit",
+                function (event) {
+
+                    const days = parseInt(
+                        daysInput.value,
+                        10
+                    );
+
+
+                    if (
+                        isNaN(days)
+                        || days < 1
+                        || days > 365
+                    ) {
+
+                        event.preventDefault();
+
+                        alert(
+                            "Please enter a roadmap duration between 1 and 365 days."
+                        );
+
+                        daysInput.focus();
+
+                        return;
+                    }
+
+                }
+            );
+
+        }
+    );
+
+</script>
+
+{% endblock %}

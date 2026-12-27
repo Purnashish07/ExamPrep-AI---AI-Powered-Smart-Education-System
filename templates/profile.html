@@ -1,0 +1,798 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | ExamPrep AI{% endblock %}
+
+{% block content %}
+
+<style>
+/* =====================================================
+   PREMIUM PROFILE PAGE
+===================================================== */
+
+.profile-page {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 45px 4%;
+    color: #f8fafc;
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
+
+.profile-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 38px 42px;
+    margin-bottom: 28px;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(124, 58, 237, .24), transparent 32%),
+        linear-gradient(120deg, #101f3d, #142c52 55%, #172554);
+    border: 1px solid rgba(96, 165, 250, .25);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, .22);
+}
+
+.profile-hero::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: 8%;
+    top: -170px;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, .13);
+    filter: blur(5px);
+}
+
+.profile-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.profile-eyebrow {
+    display: inline-block;
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 12px;
+}
+
+.profile-hero h1 {
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 850;
+    letter-spacing: -1.2px;
+    margin: 0 0 12px;
+}
+
+.profile-hero p {
+    color: #b6c8e1;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.profile-hero-decoration {
+    position: relative;
+    z-index: 1;
+    width: 105px;
+    height: 105px;
+    min-width: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #3b82f6, #7c3aed);
+    border: 1px solid rgba(255, 255, 255, .2);
+    box-shadow: 0 15px 40px rgba(59, 130, 246, .3);
+    font-size: 42px;
+    transform: rotate(5deg);
+}
+
+/* =====================================================
+   PROFILE IDENTITY CARD
+===================================================== */
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    border-radius: 21px;
+    background: linear-gradient(135deg, #14243b, #101d32);
+    border: 1px solid rgba(96, 165, 250, .18);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, .17);
+}
+
+.identity-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+}
+
+.profile-avatar-large {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 23px;
+    background: linear-gradient(145deg, #2563eb, #8b5cf6);
+    color: #ffffff;
+    font-size: 31px;
+    font-weight: 850;
+    box-shadow: 0 10px 28px rgba(79, 70, 229, .3);
+}
+
+.profile-user-info h2 {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.profile-user-info p {
+    color: #91a6c3;
+    font-size: 13px;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.student-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 30px;
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, .1);
+    border: 1px solid rgba(56, 189, 248, .2);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .4px;
+}
+
+.profile-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 19px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    border: 1px solid rgba(147, 197, 253, .25);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: .25s ease;
+}
+
+.profile-edit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px rgba(59, 130, 246, .3);
+    color: #ffffff;
+}
+
+/* =====================================================
+   PROFILE SECTIONS
+===================================================== */
+
+.profile-section {
+    position: relative;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 21px;
+    background: linear-gradient(145deg, #14243a, #101e32);
+    border: 1px solid rgba(96, 165, 250, .15);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, .15);
+    transition: border-color .25s ease;
+}
+
+.profile-section:hover {
+    border-color: rgba(96, 165, 250, .3);
+}
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
+.profile-section .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin: 0 0 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(148, 163, 184, .12);
+}
+
+.profile-section .section-heading > div {
+    display: block;
+}
+
+.dashboard-label {
+    display: block;
+    color: #60a5fa;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.profile-section .section-heading h2 {
+    color: #f8fafc;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -.3px;
+}
+
+/* =====================================================
+   ACADEMIC DETAILS
+===================================================== */
+
+.academic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.academic-item {
+    position: relative;
+    overflow: hidden;
+    padding: 22px;
+    min-height: 112px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #0d1b30, #12243c);
+    border: 1px solid rgba(96, 165, 250, .13);
+    transition: .25s ease;
+}
+
+.academic-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(#38bdf8, #6366f1);
+    opacity: .8;
+}
+
+.academic-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(96, 165, 250, .35);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+}
+
+.academic-item span {
+    display: block;
+    color: #8299b8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.academic-item h3 {
+    color: #e6f1ff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   ABOUT ME
+===================================================== */
+
+.bio-card {
+    position: relative;
+    padding: 24px 26px;
+    border-radius: 15px;
+    background: linear-gradient(120deg, rgba(37, 99, 235, .09), rgba(124, 58, 237, .07));
+    border: 1px solid rgba(96, 165, 250, .15);
+    color: #bdcce0;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.bio-card::before {
+    content: "“";
+    display: block;
+    color: #60a5fa;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+/* =====================================================
+   SUBJECTS
+===================================================== */
+
+.subject-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.subject-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, .14), rgba(99, 102, 241, .1));
+    border: 1px solid rgba(96, 165, 250, .2);
+    color: #c6ddff;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.subject-tag:hover {
+    transform: translateY(-3px);
+    background: rgba(37, 99, 235, .23);
+    border-color: rgba(96, 165, 250, .45);
+}
+
+.subject-display > p {
+    color: #91a6c3;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* =====================================================
+   UNIQUE LEARNING JOURNEY HEADING
+===================================================== */
+
+.learning-journey-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 25px;
+    padding: 5px 0 20px;
+    border-bottom: 1px solid rgba(148, 163, 184, .12);
+}
+
+.journey-icon {
+    position: relative;
+    width: 53px;
+    height: 53px;
+    min-width: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(37, 99, 235, .22), rgba(139, 92, 246, .2));
+    border: 1px solid rgba(129, 140, 248, .35);
+    box-shadow: 0 8px 22px rgba(79, 70, 229, .15);
+    font-size: 24px;
+}
+
+.journey-heading-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.journey-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #8bafff;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2.2px;
+    margin-bottom: 7px;
+}
+
+.journey-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a78bfa;
+    box-shadow: 0 0 10px rgba(167, 139, 250, .9);
+}
+
+.journey-heading-content h2 {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 24px;
+    font-weight: 850;
+    letter-spacing: -.8px;
+    line-height: 1.3;
+}
+
+.journey-heading-content h2 span {
+    background: linear-gradient(90deg, #60a5fa, #a78bfa, #67e8f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.journey-heading-content p {
+    margin: 6px 0 0;
+    color: #91a6c3;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.journey-side-label {
+    align-self: center;
+    padding: 8px 13px;
+    border-radius: 30px;
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, .1);
+    border: 1px solid rgba(129, 140, 248, .2);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .7px;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   BACK TO DASHBOARD
+===================================================== */
+
+.back-dashboard {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 5px;
+    padding: 12px 17px;
+    border-radius: 11px;
+    color: #8dc5ff;
+    background: rgba(37, 99, 235, .08);
+    border: 1px solid rgba(96, 165, 250, .17);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+    transition: .25s ease;
+}
+
+.back-dashboard:hover {
+    color: #ffffff;
+    background: rgba(37, 99, 235, .2);
+    transform: translateX(-4px);
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 950px) {
+    .academic-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-hero {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 650px) {
+    .profile-page {
+        padding: 25px 16px;
+    }
+
+    .profile-hero {
+        padding: 27px 22px;
+        align-items: flex-start;
+    }
+
+    .profile-hero-decoration {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+        border-radius: 18px;
+        font-size: 28px;
+    }
+
+    .profile-hero h1 {
+        font-size: 29px;
+    }
+
+    .profile-hero p {
+        font-size: 12px;
+    }
+
+    .profile-identity {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 23px;
+    }
+
+    .identity-left {
+        gap: 15px;
+    }
+
+    .profile-avatar-large {
+        width: 62px;
+        height: 62px;
+        min-width: 62px;
+        font-size: 25px;
+        border-radius: 18px;
+    }
+
+    .profile-user-info h2 {
+        font-size: 19px;
+    }
+
+    .profile-edit-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .profile-section {
+        padding: 22px 18px;
+    }
+
+    .profile-section .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-section .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .academic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .academic-item {
+        min-height: auto;
+    }
+
+    .profile-section .section-heading > .profile-edit-btn {
+        width: auto;
+    }
+
+    .learning-journey-heading {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .journey-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        font-size: 20px;
+        border-radius: 13px;
+    }
+
+    .journey-heading-content h2 {
+        font-size: 20px;
+    }
+
+    .journey-side-label {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .profile-hero-decoration {
+        display: none;
+    }
+
+    .identity-left {
+        align-items: flex-start;
+    }
+
+    .subject-tag {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+</style>
+
+<div class="profile-page">
+
+    <!-- PROFILE HERO -->
+    <section class="profile-hero">
+
+        <div class="profile-hero-content">
+            <span class="profile-eyebrow">YOUR PERSONAL SPACE</span>
+
+            <h1>My Profile</h1>
+
+            <p>
+                Your academic identity, learning goals, and personal information
+                — all in one place.
+            </p>
+        </div>
+
+        <div class="profile-hero-decoration">
+            👤
+        </div>
+
+    </section>
+
+    <!-- PROFILE IDENTITY -->
+    <section class="profile-identity">
+
+        <div class="identity-left">
+
+            <div class="profile-avatar-large">
+                {{ user.name[0]|upper }}
+            </div>
+
+            <div class="profile-user-info">
+
+                <h2>{{ user.name }}</h2>
+
+                <p>{{ user.email }}</p>
+
+                <span class="student-tag">
+                    ✦ ExamPrep AI Student
+                </span>
+
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('edit_profile') }}" class="profile-edit-btn">
+            ✏️ Edit Profile
+        </a>
+
+    </section>
+
+    <!-- ACADEMIC DETAILS -->
+    <section class="profile-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="dashboard-label">ACADEMIC INFORMATION</span>
+                <h2>My Education</h2>
+            </div>
+
+        </div>
+
+        <div class="academic-grid">
+
+            <div class="academic-item">
+                <span>Education Level</span>
+                <h3>{{ profile.education_level or "Not added yet" }}</h3>
+            </div>
+
+            <div class="academic-item">
+                <span>Institution</span>
+                <h3>{{ profile.institution or "Not added yet" }}</h3>
+            </div>
+
+            <div class="academic-item">
+                <span>Year of Study</span>
+                <h3>{{ profile.year_of_study or "Not added yet" }}</h3>
+            </div>
+
+            <div class="academic-item">
+                <span>Stream</span>
+                <h3>{{ profile.stream or "Not added yet" }}</h3>
+            </div>
+
+            <div class="academic-item">
+                <span>Target Exam</span>
+                <h3>{{ profile.target_exam or "Not added yet" }}</h3>
+            </div>
+
+           
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT ME -->
+    <section class="profile-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="dashboard-label">GET TO KNOW YOU</span>
+                <h2>About Myself</h2>
+            </div>
+
+        </div>
+
+        <div class="bio-card">
+            {{ profile.bio or "You haven't added your introduction yet." }}
+        </div>
+
+    </section>
+
+    <!-- MY SUBJECTS -->
+    <section class="profile-section">
+
+        <div class="learning-journey-heading">
+
+            <div class="journey-icon">
+                🚀
+            </div>
+
+            <div class="journey-heading-content">
+
+                <div class="journey-eyebrow">
+                    <span class="journey-dot"></span>
+                    YOUR LEARNING JOURNEY
+                </div>
+
+                <h2>
+                    Explore Your
+                    <span>Learning Path</span>
+                </h2>
+
+                <p>
+                    The subjects you're learning today are the milestones
+                    that shape your tomorrow.
+                </p>
+
+            </div>
+
+            <span class="journey-side-label">
+                KEEP GROWING ✦
+            </span>
+
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 22px;">
+
+            <a href="{{ url_for('subjects') }}" class="profile-edit-btn">
+                📚 Manage Subjects →
+            </a>
+
+        </div>
+
+        <div class="subject-display">
+
+            {% if profile.subjects %}
+
+                {% for subject in profile.subjects %}
+
+                    <span class="subject-tag">
+                        📘 {{ subject.subject_name }}
+                    </span>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    No subjects added yet. Add your subjects to get started.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <!-- BACK TO DASHBOARD -->
+    <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

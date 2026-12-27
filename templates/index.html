@@ -1,0 +1,1009 @@
+{% extends "base.html" %}
+
+{% block title %}ExamPrep AI | Learn Smarter with AI{% endblock %}
+
+{% block content %}
+
+<!-- =========================================
+     HERO SECTION
+========================================= -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            ✨ AI POWERED PERSONAL LEARNING
+        </div>
+
+        <h1>
+            Your Exams.<br>
+            Your Goals.<br>
+            <span>Our AI. Your Success.</span>
+        </h1>
+
+        <p>
+            Experience a smarter way to learn with your personal AI tutor.
+            Identify knowledge gaps, practise with AI mock tests and
+            achieve your academic goals.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Start Learning Free →
+            </a>
+
+            <a href="#features" class="secondary-btn">
+                Explore Features
+            </a>
+
+        </div>
+
+        <div class="hero-trust">
+            <span>✓ Personalised Learning</span>
+            <span>✓ AI-Powered Guidance</span>
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         NEW EDUCATION-THEMED HERO VISUAL
+    ========================================== -->
+
+    <div class="hero-visual education-visual">
+
+        <div class="edu-glow edu-glow-one"></div>
+        <div class="edu-glow edu-glow-two"></div>
+
+        <!-- Decorative orbit -->
+        <div class="edu-orbit orbit-one"></div>
+        <div class="edu-orbit orbit-two"></div>
+
+        <!-- Main education illustration -->
+        <div class="education-art">
+
+            <!-- Graduation cap -->
+            <div class="graduation-cap">
+                <div class="cap-top"></div>
+                <div class="cap-base"></div>
+                <div class="cap-tassel"></div>
+            </div>
+
+            <!-- Open book -->
+            <div class="open-book">
+
+                <div class="book-page book-page-left">
+                    <div class="book-line line-long"></div>
+                    <div class="book-line line-medium"></div>
+                    <div class="book-line line-short"></div>
+                    <div class="book-line line-long"></div>
+                    <div class="book-line line-medium"></div>
+                    <div class="book-highlight"></div>
+                </div>
+
+                <div class="book-page book-page-right">
+                    <div class="book-equation">E = mc²</div>
+                    <div class="book-line line-medium"></div>
+                    <div class="book-line line-long"></div>
+                    <div class="book-line line-short"></div>
+                    <div class="book-line line-medium"></div>
+                    <div class="book-highlight"></div>
+                </div>
+
+                <div class="book-spine"></div>
+
+            </div>
+
+            <!-- Book shadow -->
+            <div class="book-shadow"></div>
+
+            <!-- Floating educational symbols -->
+            <div class="edu-symbol symbol-math">∑</div>
+            <div class="edu-symbol symbol-pi">π</div>
+            <div class="edu-symbol symbol-star">✦</div>
+            <div class="edu-symbol symbol-atom">⚛</div>
+
+            <!-- Floating study cards -->
+            <div class="edu-floating-card card-lesson">
+
+                <div class="edu-card-icon">📚</div>
+
+                <div>
+                    <strong>Study & Learn</strong>
+                    <small>Explore new concepts</small>
+                </div>
+
+            </div>
+
+            <div class="edu-floating-card card-progress">
+
+                <div class="edu-card-icon">🎯</div>
+
+                <div>
+                    <strong>Keep Improving</strong>
+                    <small>One step at a time</small>
+                </div>
+
+            </div>
+
+            <div class="edu-floating-card card-ai">
+
+                <div class="edu-card-icon">✦</div>
+
+                <div>
+                    <strong>AI Learning</strong>
+                    <small>Guidance that adapts</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="edu-bottom-label">
+            <span class="edu-label-dot"></span>
+            LEARN • PRACTISE • GROW
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     EDUCATION VISUAL STYLES
+========================================= -->
+
+<style>
+
+.education-visual {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.edu-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(65px);
+    pointer-events: none;
+    z-index: -2;
+}
+
+.edu-glow-one {
+    width: 290px;
+    height: 290px;
+    background: rgba(37, 99, 235, 0.28);
+    top: 12%;
+    left: 24%;
+}
+
+.edu-glow-two {
+    width: 230px;
+    height: 230px;
+    background: rgba(56, 189, 248, 0.17);
+    bottom: 10%;
+    right: 12%;
+}
+
+.edu-orbit {
+    position: absolute;
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 410px;
+    height: 410px;
+    transform: rotate(-25deg) scaleY(.65);
+}
+
+.orbit-two {
+    width: 500px;
+    height: 500px;
+    transform: rotate(35deg) scaleY(.65);
+    border-color: rgba(56, 189, 248, 0.12);
+}
+
+.education-art {
+    width: 100%;
+    max-width: 530px;
+    height: 470px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Graduation cap */
+
+.graduation-cap {
+    position: absolute;
+    top: 45px;
+    left: 50%;
+    width: 135px;
+    height: 90px;
+    transform: translateX(-50%) rotate(-8deg);
+    z-index: 5;
+    animation: capFloat 4s ease-in-out infinite;
+}
+
+.cap-top {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 125px;
+    height: 65px;
+    background: linear-gradient(135deg, #60a5fa, #2563eb 65%, #1d4ed8);
+    clip-path: polygon(50% 0, 100% 40%, 50% 80%, 0 40%);
+    filter: drop-shadow(0 8px 12px rgba(37, 99, 235, .35));
+}
+
+.cap-base {
+    position: absolute;
+    width: 77px;
+    height: 24px;
+    background: linear-gradient(135deg, #1e40af, #60a5fa);
+    border-radius: 50%;
+    top: 48px;
+    left: 29px;
+}
+
+.cap-tassel {
+    position: absolute;
+    width: 3px;
+    height: 42px;
+    background: #fbbf24;
+    top: 27px;
+    right: 12px;
+    transform: rotate(-12deg);
+    border-radius: 5px;
+}
+
+.cap-tassel::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: -4px;
+    width: 11px;
+    height: 12px;
+    background: #fbbf24;
+    border-radius: 3px;
+}
+
+/* Open book */
+
+.open-book {
+    position: absolute;
+    width: 330px;
+    height: 205px;
+    top: 165px;
+    left: 50%;
+    transform: translateX(-50%) perspective(700px) rotateX(8deg);
+    display: flex;
+    filter: drop-shadow(0 20px 25px rgba(0, 0, 0, .35));
+    z-index: 3;
+}
+
+.book-page {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    padding: 37px 20px 20px;
+    background: linear-gradient(145deg, #f8fbff, #dbeafe);
+    overflow: hidden;
+}
+
+.book-page-left {
+    border-radius: 12px 4px 5px 15px;
+    transform: skewY(3deg);
+    transform-origin: right bottom;
+    box-shadow: inset -8px 0 12px rgba(30, 64, 175, .08);
+}
+
+.book-page-right {
+    border-radius: 4px 12px 15px 5px;
+    transform: skewY(-3deg);
+    transform-origin: left bottom;
+    box-shadow: inset 8px 0 12px rgba(30, 64, 175, .08);
+}
+
+.book-spine {
+    position: absolute;
+    width: 8px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #64748b, #dbeafe, #64748b);
+    border-radius: 50%;
+    z-index: 4;
+}
+
+.book-line {
+    height: 4px;
+    background: #94a3b8;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    opacity: .8;
+}
+
+.line-long {
+    width: 90%;
+}
+
+.line-medium {
+    width: 72%;
+}
+
+.line-short {
+    width: 52%;
+}
+
+.book-highlight {
+    width: 65%;
+    height: 7px;
+    margin-top: 17px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #60a5fa, #bfdbfe);
+}
+
+.book-equation {
+    color: #2563eb;
+    font-weight: 900;
+    font-size: 21px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.book-shadow {
+    position: absolute;
+    width: 350px;
+    height: 30px;
+    top: 360px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, .35);
+    filter: blur(18px);
+    border-radius: 50%;
+}
+
+/* Floating educational symbols */
+
+.edu-symbol {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #bfdbfe;
+    text-shadow: 0 0 20px rgba(96, 165, 250, .65);
+    animation: symbolFloat 5s ease-in-out infinite;
+}
+
+.symbol-math {
+    top: 125px;
+    left: 55px;
+    font-size: 43px;
+}
+
+.symbol-pi {
+    top: 210px;
+    right: 48px;
+    font-size: 38px;
+    animation-delay: 1s;
+}
+
+.symbol-star {
+    top: 75px;
+    right: 80px;
+    font-size: 30px;
+    color: #fbbf24;
+    animation-delay: 2s;
+}
+
+.symbol-atom {
+    bottom: 45px;
+    left: 65px;
+    font-size: 38px;
+    color: #7dd3fc;
+    animation-delay: 1.5s;
+}
+
+/* Floating cards */
+
+.edu-floating-card {
+    position: absolute;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 16px;
+    min-width: 185px;
+    border: 1px solid rgba(147, 197, 253, .28);
+    background: linear-gradient(
+        135deg,
+        rgba(30, 58, 95, .92),
+        rgba(15, 35, 65, .94)
+    );
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .22);
+    backdrop-filter: blur(15px);
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+.edu-card-icon {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: rgba(59, 130, 246, .18);
+    font-size: 20px;
+}
+
+.edu-floating-card strong {
+    display: block;
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.edu-floating-card small {
+    display: block;
+    margin-top: 4px;
+    color: #a9c3df;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.card-lesson {
+    top: 150px;
+    left: -5px;
+}
+
+.card-progress {
+    top: 270px;
+    right: -5px;
+    animation-delay: 1.2s;
+}
+
+.card-ai {
+    bottom: 12px;
+    right: 65px;
+    animation-delay: 2.1s;
+}
+
+.edu-bottom-label {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #93c5fd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    white-space: nowrap;
+}
+
+.edu-label-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    background: #38bdf8;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #38bdf8;
+}
+
+/* Animations */
+
+@keyframes capFloat {
+    0%, 100% {
+        transform: translateX(-50%) rotate(-8deg) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) rotate(-5deg) translateY(-9px);
+    }
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -9px;
+    }
+}
+
+@keyframes symbolFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -13px;
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .education-visual {
+        min-height: 480px;
+    }
+
+    .education-art {
+        transform: scale(.9);
+    }
+}
+
+@media (max-width: 600px) {
+    .education-visual {
+        min-height: 400px;
+        margin-top: 25px;
+    }
+
+    .education-art {
+        transform: scale(.72);
+        transform-origin: center center;
+    }
+
+    .card-lesson {
+        left: -8px;
+    }
+
+    .card-progress {
+        right: -8px;
+    }
+
+    .card-ai {
+        right: 15px;
+    }
+
+    .edu-bottom-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .orbit-two {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .education-visual *,
+    .education-visual *::before,
+    .education-visual *::after {
+        animation: none !important;
+    }
+}
+
+</style>
+
+
+<!-- =========================================
+     STATS SECTION
+========================================= -->
+
+<section class="stats-section">
+
+    <div class="stat-item">
+        <h2>01</h2>
+        <p>Personal AI Tutor</p>
+    </div>
+
+    <div class="stat-item">
+        <h2>02</h2>
+        <p>Smart Study Planning</p>
+    </div>
+
+    <div class="stat-item">
+        <h2>03</h2>
+        <p>AI Mock Tests</p>
+    </div>
+
+    <div class="stat-item">
+        <h2>04</h2>
+        <p>Progress Tracking</p>
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FEATURES SECTION
+========================================= -->
+
+<section class="features-section" id="features">
+
+    <div class="section-heading"
+         style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto 55px;
+            gap: 16px;
+         ">
+
+        <h2 style="
+            margin: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 40px;
+        ">
+
+            Everything You Need to
+            <span>Learn Smarter</span>
+
+        </h2>
+
+        <p style="
+            margin: 0;
+            width: 100%;
+            text-align: center;
+        ">
+
+            One platform. Multiple intelligent tools.
+            A personalised learning experience.
+
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+
+        <!-- =====================================
+             01 - AI PERSONAL TUTOR
+        ====================================== -->
+
+        <div class="modern-feature-card">
+
+            <div class="feature-icon">
+                🤖
+            </div>
+
+            <span class="feature-number">
+                01
+            </span>
+
+            <h3>
+                AI Personal Tutor
+            </h3>
+
+            <p>
+                Ask questions in Hindi or English and receive
+                step-by-step explanations tailored to your understanding.
+            </p>
+
+            <a href="{{ url_for('ai_tutor') }}">
+                Explore Tutor →
+            </a>
+
+        </div>
+
+
+        <!-- =====================================
+             02 - SKILL GAP ANALYSIS
+        ====================================== -->
+
+        <div class="modern-feature-card">
+
+            <div class="feature-icon">
+                🧠
+            </div>
+
+            <span class="feature-number">
+                02
+            </span>
+
+            <h3>
+                Skill Gap Analysis
+            </h3>
+
+            <p>
+                Discover your weak topics, analyse your performance
+                and identify exactly where you need improvement.
+            </p>
+
+            <a href="{{ url_for('register') }}">
+                Discover More →
+            </a>
+
+        </div>
+
+
+        <!-- =====================================
+             03 - SMART STUDY PLANNER
+        ====================================== -->
+
+        <div class="modern-feature-card">
+
+            <div class="feature-icon">
+                📅
+            </div>
+
+            <span class="feature-number">
+                03
+            </span>
+
+            <h3>
+                Smart Study Planner
+            </h3>
+
+            <p>
+                Get personalised daily study schedules based on
+                your learning goals and performance.
+            </p>
+
+            <a href="{{ url_for('study_planner') }}">
+                Plan Your Study →
+            </a>
+
+        </div>
+
+
+        <!-- =====================================
+             04 - AI MOCK TESTS
+        ====================================== -->
+
+        <div class="modern-feature-card">
+
+            <div class="feature-icon">
+                🎯
+            </div>
+
+            <span class="feature-number">
+                04
+            </span>
+
+            <h3>
+                AI Mock Tests
+            </h3>
+
+            <p>
+                Practise topic-wise questions, attempt timed tests
+                and understand every answer with explanations.
+            </p>
+
+            <a href="{{ url_for('quizzes') }}">
+                Start Practising →
+            </a>
+
+        </div>
+
+
+        <!-- =====================================
+             05 - PROGRESS DASHBOARD
+        ====================================== -->
+
+        <div class="modern-feature-card">
+
+            <div class="feature-icon">
+                📊
+            </div>
+
+            <span class="feature-number">
+                05
+            </span>
+
+            <h3>
+                Progress Dashboard
+            </h3>
+
+            <p>
+                Track your scores, monitor your progress and
+                understand your learning performance.
+            </p>
+
+            <a href="{{ url_for('progress_dashboard') }}">
+                Track Progress →
+            </a>
+
+        </div>
+
+
+        <!-- =====================================
+             06 - CAREER GUIDANCE
+        ====================================== -->
+
+        <div class="modern-feature-card">
+
+            <div class="feature-icon">
+                🚀
+            </div>
+
+            <span class="feature-number">
+                06
+            </span>
+
+            <h3>
+                Career Guidance
+            </h3>
+
+            <p>
+                Explore career opportunities, discover required
+                skills and plan your next learning steps.
+            </p>
+
+            <a href="{{ url_for('career_guidance') }}">
+                Explore Careers →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     HOW IT WORKS
+========================================= -->
+
+<section class="how-it-works-section">
+
+    <div class="section-heading"
+         style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto 55px;
+            gap: 16px;
+         ">
+
+        <h2 style="
+            margin: 0;
+            text-align: center;
+            font-size: 40px;
+        ">
+
+            How <span>ExamPrep AI</span> Works?
+
+        </h2>
+
+        <p style="
+            margin: 0;
+            text-align: center;
+            color: rgb(201, 222, 241);
+        ">
+
+            Your journey towards smarter learning starts here.
+
+        </p>
+
+    </div>
+
+
+    <div class="steps-grid">
+
+
+        <!-- STEP 01 -->
+
+        <div class="step-card">
+
+            <div class="step-number">
+                01
+            </div>
+
+            <h3>
+                Create Your Account
+            </h3>
+
+            <p>
+                Register and create your personalised learning space.
+            </p>
+
+        </div>
+
+
+        <!-- STEP 02 -->
+
+        <div class="step-card">
+
+            <div class="step-number">
+                02
+            </div>
+
+            <h3>
+                Discover Your Needs
+            </h3>
+
+            <p>
+                Identify your learning goals and topics that need attention.
+            </p>
+
+        </div>
+
+
+        <!-- STEP 03 -->
+
+        <div class="step-card">
+
+            <div class="step-number">
+                03
+            </div>
+
+            <h3>
+                Learn with AI
+            </h3>
+
+            <p>
+                Get explanations, study plans and personalised practice.
+            </p>
+
+        </div>
+
+
+        <!-- STEP 04 -->
+
+        <div class="step-card">
+
+            <div class="step-number">
+                04
+            </div>
+
+            <h3>
+                Track Your Growth
+            </h3>
+
+            <p>
+                Monitor your progress and keep improving every day.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     CTA SECTION
+========================================= -->
+
+<section class="cta-section">
+
+    <div class="cta-content">
+
+        <span class="section-tag">
+            YOUR FUTURE STARTS NOW
+        </span>
+
+        <h2>
+            Stop Studying Harder.<br>
+            Start <span>Learning Smarter.</span>
+        </h2>
+
+        <p>
+            Make every study session count with your personal AI learning companion.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="primary-btn">
+            Get Started for Free →
+        </a>
+
+    </div>
+
+</section>
+
+
+{% endblock %}
