@@ -4785,6 +4785,9 @@ Do not add any number outside the selected range.
 # RUN APPLICATION
 # ==========================================
 
+# Create Flask application instance for Vercel
+app = create_app()
+
+# Run locally only
 if __name__ == "__main__":
-    app = create_app()
     app.run(debug=True)
